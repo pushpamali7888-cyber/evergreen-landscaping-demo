@@ -1,0 +1,117 @@
+/* Evergreen interactive project preview modal */
+.project-card {
+  cursor: pointer;
+}
+
+.project-card:focus-visible {
+  outline: 3px solid #54734c;
+  outline-offset: 5px;
+}
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.project-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 25, 17, .82);
+}
+
+.modal-content {
+  position: relative;
+  z-index: 1;
+  width: min(850px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #f4f1e8;
+  border-radius: 8px;
+  transform: translateY(20px);
+  transition: transform .25s ease;
+}
+
+.project-modal.is-open .modal-content {
+  transform: translateY(0);
+}
+
+.modal-image {
+  display: block;
+  width: 100%;
+  max-height: 55vh;
+  object-fit: cover;
+}
+
+.modal-info {
+  padding: 28px;
+  color: #263d2b;
+}
+
+.modal-info h3 {
+  margin: 10px 0;
+  font-size: clamp(25px, 4vw, 38px);
+}
+
+.modal-info p {
+  line-height: 1.7;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #f4f1e8;
+  color: #263d2b;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:focus-visible {
+  outline: 3px solid #54734c;
+  outline-offset: 3px;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .project-modal {
+    padding: 12px;
+  }
+
+  .modal-info {
+    padding: 20px;
+  }
+
+  .modal-image {
+    max-height: 48vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-modal,
+  .modal-content {
+    transition: none;
+  }
+}
